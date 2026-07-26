@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>book-mash &amp; mash-core</title>
+  <meta name="description" content="book-mash: a multi-judge LLM measurement engine for book manuscripts. mash-core: the provider-agnostic LLM-judge core extracted from it.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="hero">
+    <h1>book-mash &rarr; mash-core</h1>
+    <p class="tagline">
+      Editorial review doesn't scale &mdash; an author can only read a chapter so many
+      times before fatigue sets in. <strong>book-mash</strong> turns "this chapter feels
+      weak" into a defensible, reproducible signal: six independent LLM judges score
+      prose against craft and epistemic dimensions. Building it, the judge-core
+      underneath turned out to be generic &mdash; so it's now its own package,
+      <strong>mash-core</strong>, for anyone building LLM-as-judge tooling.
+    </p>
+    <div class="hero-links">
+      <a class="button" href="https://github.com/isatimur/book-mash">book-mash on GitHub</a>
+      <a class="button button-secondary" href="https://github.com/isatimur/mash-core">mash-core on GitHub</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="project" id="book-mash">
+      <h2>book-mash</h2>
+      <p>
+        A multi-judge measurement engine for book manuscripts. Six independent judges
+        score prose against three craft dimensions (humanness, voice, usefulness) and
+        three epistemic dimensions (evidence density, claim defensibility, redundancy),
+        at paragraph / section / chapter / book granularity. Output is a JSON ledger +
+        Markdown report + per-chapter sidecar annotations.
+      </p>
+      <pre><code>pip install git+https://github.com/isatimur/book-mash.git@main</code></pre>
+      <a class="link" href="https://github.com/isatimur/book-mash">github.com/isatimur/book-mash &rarr;</a>
+    </section>
+
+    <section class="project" id="mash-core">
+      <h2>mash-core</h2>
+      <p>
+        Provider-agnostic LLM-judge core: the <code>JudgeDim</code>/<code>JudgeScore</code>
+        contract, cost-aware model routing (Anthropic / OpenRouter / OpenAI-compatible
+        via pydantic-ai), a per-model pricing table, and retry-with-backoff tuned for
+        judge calls.
+      </p>
+      <pre><code>[tool.poetry.dependencies]
+mash-core = {path = "../mash-core", develop = true}</code></pre>
+      <a class="link" href="https://github.com/isatimur/mash-core">github.com/isatimur/mash-core &rarr;</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>MIT licensed. Built by <a href="https://github.com/isatimur">Timur Isachenko</a>.</p>
+  </footer>
+
+</body>
+</html>
